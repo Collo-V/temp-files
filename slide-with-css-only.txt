@@ -1,0 +1,113 @@
+//HTML
+
+<div class="carousel-container">
+    <div class="slide slide1">Slide1</div>
+    <div class="slide slide2">Slide2</div>
+    <div class="slide slide3">Slide3</div>
+
+  </div>
+
+
+//CSS
+.carousel-container {
+  height: 300px;
+  width: 500px;
+  border: solid 1px #6b7280;
+  margin:auto;
+  position: relative;
+  overflow: hidden;
+}
+.slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 100%;
+}
+.slide1{
+  background-color: #48e0e8;
+  animation: slideView1 18s linear infinite;
+}
+.slide2{
+  background-color: #076e97;
+  animation: slideView2 18s linear infinite;
+}
+.slide3{
+  background-color: #0952e4;
+  animation: slideView3 18s linear infinite;
+}
+
+/*
+2-4-2
+    2-4-2
+        2-4-2
+*/
+
+@keyframes slideView1 {
+  0% {/*Sec 0/18 =>after 'sliding in' (start pausing) */
+    left: 0;
+  }
+  22.2%{/*Sec 4/18 =>after pause +4 (start sliding out)*/
+    left: 0
+  }
+  33.3%{/*Sec 6/18 =>after sliding out +2 (Wait for next round) */
+    left: -100%
+  }
+  88.6%{/*Wait */
+    left: -100%
+  }
+  88.8%{/* Sec 16/18 After Quick transition from left to right (start sliding in) */
+    left: 100%
+  }
+  100%{/*Sec 18/18 => after sliding in +2 (Pause) */
+    left: 0
+  }
+
+}
+
+@keyframes slideView2 {
+  0% {/*Sec 0/18 =>Wait*/
+    left: 100%;
+  }
+  22.2%{/*Sec 4/18 =>Start (start sliding in)*/
+    left: 100%
+  }
+  33.3%{/*Sec 6/18 => after slide in +2 (Start pausing)*/
+    left: 0
+  }
+  55.5%{/*Sec 1+0/18 =>after pause 4 => (start sliding out) */
+    left: 0
+  }
+  66.6%{/*Sec 12/18 =>after slide out +2 => (Wait for next round) */
+    left: -100%
+  }
+  99.8%{
+    left: -100%
+  }
+  100%{/*Quick transition from left to right */
+    left: 100%
+  }
+
+}
+
+@keyframes slideView3 {
+  55.3%{/*Quick transition from left to right */
+    left: 100%
+  }
+  55.5%{/*Sec 10/18 =>Start (start sliding in)*/
+    left: 100%
+  }
+  66.6%{/*Sec 12/18 => after slide in +2 (Start pausing)*/
+    left: 0
+  }
+  88.8%{/*Sec 16/18 =>after pause +4 => (start sliding out) */
+    left: 0
+  }
+  100%{/*Sec 18/18 =>after slide out +2 => (Wait for next round) */
+    left: -100%
+  }
+
+}
